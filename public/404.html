@@ -1,20 +1,19 @@
-<!-- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <title>Redirecting to GitDelivr...</title>
     <script>
-        // Yeh script current URL path ko save karegi aur cdn_generator.html par bhej degi
-        const path = window.location.pathname;
-        if (path !== '/' && path !== '/index.html') {
-            // Path ko query parameter ya session storage mein save karke redirect karein
-            window.location.href = '/cdn_generator.html?repo=' + encodeURIComponent(path);
-        } else {
-            window.location.href = '/index.html';
-        }
+        // Purane deep path aur search queries (?url= ya ?v=) ko extract karke naye domain par redirect karna
+        var newDomain = "https://gitdelivr.in";
+        var currentPath = window.location.pathname;
+        var currentSearch = window.location.search;
+        
+        // Instant hard-redirect
+        window.location.replace(newDomain + currentPath + currentSearch);
     </script>
 </head>
 <body>
-    <p>Redirecting you to the tool...</p>
+    <p>Redirecting to new infrastructure... <a href="https://gitdelivr.in">Click here</a> if not redirected.</p>
 </body>
-</html> -->
+</html>
